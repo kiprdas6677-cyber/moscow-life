@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101820">
+<title>Moscow Life — ранняя 3D-сборка</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading"><div class="loader"></div><b>MOSCOW LIFE</b><span>Загрузка города...</span></div>
+<div id="game">
+  <div id="topbar"><div class="brand"><span class="brandMark">М</span><span>MOSCOW LIFE <small>ГОРОД ТВОЕЙ ИСТОРИИ</small></span></div><div class="stats"><span class="moneyStat">₽ <b id="money">500</b></span><span id="clock">08:00</span></div></div>
+  <div id="hint">Левый джойстик — движение · свайп справа — камера · удерживай БЕГ · УДАР / БЛОК / СМЕНА / ОГОНЬ</div>
+  <button id="openWorldMap" class="worldMapButton">КАРТА</button><div id="minimapWrap"><div class="hudLabel">МОСКВА • КАРТА</div><canvas id="minimap" width="180" height="180"></canvas><div class="mapLegend"><i></i> Ты</div></div>
+  <div id="vitals"><div class="vital"><span>ЗДОРОВЬЕ</span><div class="meter"><i id="healthFill"></i></div></div><div class="vital"><span>ГОЛОД</span><div class="meter"><i id="hungerFill" class="gold"></i></div></div><div class="vital"><span>ЖАЖДА</span><div class="meter"><i id="thirstFill" class="blue"></i></div></div></div>
+  <div id="quickbar"><button id="quickFood" title="Съесть еду">🍞 <b id="foodCount">0</b></button><button id="quickWater" title="Выпить воду">💧 <b id="waterCount">0</b></button><button id="openPhone">▦ ТЕЛЕФОН</button></div>
+  <div id="weatherFx" aria-hidden="true"></div>
+  <div id="objectives"><b>Цели на старте</b><div>○ Посетить университет</div><div>○ Устроиться на первую работу</div><div>○ Заработать 5 000 ₽</div></div>
+  <div id="carHud" class="carHud hidden"><div><small>АВТОМОБИЛЬ</small><b id="carName">Седан</b></div><div class="carSpeed"><strong id="carSpeed">0</strong><small>КМ/Ч</small></div><div class="carDamage">Кузов: <b id="carDamage">0</b></div><div class="carDamage">Топливо: <b id="carFuel">100</b></div><div class="carDamage">Состояние: <b id="carCondition">100</b></div><div class="carHelp">Джойстик: газ / тормоз / руль · ДЕЙСТВИЕ: выйти</div></div>
+  <div id="crosshair">＋</div>
+  <div id="controls">
+    <div id="stick"><div id="knob"></div></div>
+    <div class="rightbuttons" aria-label="Игровые действия"><button id="run" class="controlRun" aria-label="Удерживай для бега">🏃 БЕГ</button><button id="interact" class="controlInteract" aria-label="Взаимодействовать">ДЕЙСТВИЕ</button><button id="jump" aria-label="Прыгнуть">⬆ ПРЫЖОК</button><button id="fight" class="controlFight" aria-label="Удар рукой">👊 УДАР</button><button id="weapon" class="controlWeapon" aria-label="Сменить оружие">🔄 КУЛАКИ</button><button id="fire" class="controlFire" aria-label="Выстрелить">◎ ОГОНЬ</button></div>
+  </div>
+  <div id="buildingActionPanel" class="buildingActionPanel hidden"><b id="buildingActionTitle">Взаимодействие</b><p id="buildingActionText">Выбери действие внутри здания.</p><button id="buildingActionButton">ВЗАИМОДЕЙСТВОВАТЬ</button></div><div id="buildingFloorPanel" class="buildingFloorPanel hidden"><b id="buildingFloorTitle">Здание</b><div id="buildingFloorButtons"></div></div><div id="worldMapPanel" class="worldMapPanel hidden"><button id="closeWorldMap" class="close">×</button><h2>Карта Москвы</h2><p id="worldMapInfo">36 районов · выбери точку назначения</p><input id="worldMapSearch" class="worldMapSearch" placeholder="Поиск района, улицы или места..."><div id="worldMapResults" class="worldMapResults"></div><div id="worldMapExtra" class="worldMapExtra"><div class="mapTools"><select id="mapCategory"><option value="all">Все объекты</option><option value="Район">Районы</option><option value="Улица">Улицы</option><option value="Ориентир">Достопримечательности</option><option value="Здание">Здания</option></select><button id="mapZoomOut">−</button><button id="mapZoomIn">+</button><button id="mapCenterPlayer">Моё положение</button><button id="mapSavePoint">☆ Сохранить точку</button></div><div class="mapTools mapLayers"><label><input type="checkbox" id="layerDistricts" checked> Районы</label><label><input type="checkbox" id="layerPOI" checked> Места</label><label><input type="checkbox" id="layerBuildings" checked> Здания</label><label><input type="checkbox" id="layerRoute" checked> Маршрут</label></div><div id="mapSavedPoints"></div><div id="mapNearest"></div><div id="mapCoordinates"></div><div class="mapTools"><button id="mapClearRoute">Сбросить маршрут</button><button id="mapResetView">Общий обзор</button><button id="mapShareCoords">Копировать координаты</button></div><div id="mapLegend" class="mapLegend">● Игрок　● Ориентиры　■ Здания　— Маршрут</div><div id="mapRouteStats"></div><div class="mapTools"><button id="mapRouteModeWalk">Пешком</button><button id="mapRouteModeCar">На машине</button><button id="mapExport">Экспорт карты</button><button id="mapClearHistory">Очистить историю</button></div><div id="mapDistrictInfo"></div><div id="mapCategoryCounts"></div><div class="mapTools"><button id="mapCopyRoute">Копировать маршрут</button><button id="mapRenameTarget">Переименовать цель</button><button id="mapClearFavorites">Очистить избранное</button></div><div class="mapTools"><label><input type="checkbox" id="mapGridToggle"> Сетка координат</label><label><input type="checkbox" id="mapNamesToggle" checked> Подписи мест</label></div><div id="mapSelectedInfo"></div><div id="mapOverviewStats"></div><div class="mapTools">
+<button id="mapSaveView">Сохранить вид</button><button id="mapLoadView">Вернуть вид</button>
+<button id="mapNearestStreet">Ближайшая улица</button><button id="mapRouteDetails">Информация о маршруте</button><button id="mapNearestDistrict">Ближайший район</button><button id="mapNearestLandmark">Ближайшая достопримечательность</button><button id="mapNearestBuilding">Ближайшее здание</button>
+</div>
+<div class="mapTools mapLayers"><label><input type="checkbox" id="mapStreetNamesToggle" checked> Названия улиц</label><label><input type="checkbox" id="mapPoiNamesToggle" checked> Названия мест</label></div>
+<div id="mapStreetInfo"></div><div id="mapRouteDetailsInfo"></div>
+<div class="mapTools">
+<button id="mapShowNearby">5 ближайших мест</button><button id="mapShowDistrictList">Список районов</button>
+<button id="mapShowStreetList">Список улиц</button><button id="mapShowBuildingList">Список зданий</button>
+</div>
+<div id="mapNearbyResults"></div><div id="mapDirectorySummary"></div>
+<div class="mapTools">
+<button id="mapCopyNearby">Копировать ближайшие места</button><button id="mapShowLandmarks">Все достопримечательности</button>
+<button id="mapShowParks">Все парки</button><button id="mapShowTransport">Транспортные объекты</button>
+</div>
+<div id="mapQuickCategoryResults"></div><div id="mapCompassText"></div>
+<div class="mapTools">
+<button id="mapCenterNearest">Центрировать на ближайшем месте</button><button id="mapResetZoom">Сбросить масштаб</button>
+<button id="mapTargetPlayerArea">Мой район как цель</button>
+</div>
+
+<div class="mapTools">
+<button id="mapTargetNearestPark">Ближайший парк</button><button id="mapTargetNearestCulture">Ближайшее культурное место</button>
+<button id="mapTargetNearestTransport">Ближайший вокзал</button>
+</div>
+
+<div class="mapTools mapStageTools"><label>Радиус поиска <select id="mapSearchRadius"><option value="25">25 м</option><option value="50" selected>50 м</option><option value="100">100 м</option><option value="200">200 м</option></select></label><label>Сортировка <select id="mapNearbySort"><option value="distance">По расстоянию</option><option value="name">По названию</option></select></label><button id="mapRefreshNearby">Обновить места</button></div>
+<div id="mapRouteProgress"></div><div class="mapTools mapStageTools"><input id="mapCoordX" type="number" inputmode="decimal" placeholder="X" aria-label="Координата X"><input id="mapCoordZ" type="number" inputmode="decimal" placeholder="Z" aria-label="Координата Z"><button id="mapSetCoordinates">Построить по координатам</button></div>
+<div class="mapTools mapStageTools"><button id="mapExportFavorites">Экспорт избранного</button><button id="mapImportFavorites">Импорт избранного</button><input id="mapFavoritesFile" type="file" accept="application/json,.json" hidden><button id="mapCopyTarget">Копировать адрес цели</button></div>
+<div id="mapArrivalStatus"></div><div id="mapNearbyRadiusResults"></div>
+<div class="mapTools mapStageTools"><label>Тип рядом <select id="mapNearbyKind"><option value="all">Все типы</option><option value="Район">Районы</option><option value="Улица">Улицы</option><option value="Ориентир">Ориентиры</option><option value="Здание">Здания</option></select></label><label>Показывать <select id="mapNearbyLimit"><option value="5">5 мест</option><option value="10" selected>10 мест</option><option value="20">20 мест</option></select></label></div>
+<div id="mapRouteDirection"></div><div class="mapTools mapStageTools"><button id="mapCopyPlayerCoords">Копировать мои координаты</button><button id="mapClearMapSearch">Очистить поиск</button><button id="mapExportRouteText">Экспорт маршрута TXT</button></div>
+<div class="mapTools mapStageTools"><input id="mapFavoriteSearch" placeholder="Поиск в избранном" aria-label="Поиск в избранном"><select id="mapFavoriteSort"><option value="saved">Порядок сохранения</option><option value="name">По названию</option><option value="distance">По расстоянию</option></select></div><div id="mapFavoriteSummary"></div>
+<div class="mapTools mapStageTools"><button id="mapTripAdd">Добавить цель в список поездки</button><button id="mapTripNext">Следующая остановка</button><button id="mapTripQueueTarget">Добавить активную цель в конец</button><button id="mapTripOptimize">Оптимизировать порядок</button><button id="mapTripClear">Очистить поездку</button></div>
+<div class="mapTools mapStageTools"><button id="mapTripExport">Экспорт поездки JSON</button><button id="mapTripImport">Импорт поездки JSON</button><input id="mapTripFile" type="file" accept="application/json,.json" hidden></div>
+<div class="mapTools mapStageTools"><button id="mapTripReturn">Вернуть последнюю пройденную</button><button id="mapTripReverse">Развернуть поездку</button><button id="mapTripClearDone">Очистить историю остановок</button></div>
+<div class="mapTools mapStageTools"><label>Скорость пешком <select id="mapTripSpeed"><option value="3">3 км/ч</option><option value="4" selected>4 км/ч</option><option value="5">5 км/ч</option><option value="6">6 км/ч</option></select></label><button id="mapTripExportCsv">Экспорт списка CSV</button></div>
+<div class="mapTools mapStageTools"><label>Название поездки <input id="mapTripName" maxlength="48" placeholder="Например, прогулка по центру"></label><label><input id="mapTripReturnToStart" type="checkbox"> Вернуться к старту</label></div>
+<div class="mapTools mapStageTools"><textarea id="mapTripNotes" rows="2" maxlength="500" placeholder="Заметки к поездке"></textarea><button id="mapTripCopySummary">Копировать сводку поездки</button><button id="mapTripRemoveDuplicates">Удалить дубликаты</button></div>
+<div class="mapTools mapStageTools"><button id="mapTripSetStart">Зафиксировать старт поездки</button><button id="mapTripClearStart">Удалить старт поездки</button><button id="mapTripRenameStop">Переименовать первую остановку</button><button id="mapTripNavigateFirst">Вести к первой остановке</button></div>
+<div class="mapTools mapStageTools"><label>Радиус прибытия <select id="mapTripArrivalRadius"><option value="3">3 м</option><option value="5" selected>5 м</option><option value="10">10 м</option><option value="20">20 м</option></select></label><label>Поиск в истории <input id="mapTripDoneSearch" maxlength="40" placeholder="Название места"></label><button id="mapTripPause">Приостановить план</button><button id="mapTripUndo">Отменить последнее изменение</button></div>
+<div class="mapTools mapStageTools"><button id="mapTripValidate">Проверить остановки</button><button id="mapTripExportFull">Полная резервная копия</button><button id="mapTripImportFull">Восстановить копию</button><input id="mapTripFullFile" type="file" accept="application/json,.json" hidden></div>
+<div class="mapTools mapStageTools"><label>Категория новой остановки <select id="mapTripStopCategory"><option value="Другое">Другое</option><option value="Парк">Парк</option><option value="Культура">Культура</option><option value="Еда">Еда</option><option value="Транспорт">Транспорт</option><option value="Покупки">Покупки</option><option value="Отдых">Отдых</option></select></label><button id="mapTripSetCategory">Назначить категорию первой</button><button id="mapTripFocusFirst">Центрировать первую остановку</button></div>
+<div class="mapTools mapStageTools"><input id="mapTripStopNote" maxlength="160" placeholder="Заметка к первой остановке"><button id="mapTripSaveStopNote">Сохранить заметку</button><label>Время на месте <select id="mapTripDwell"><option value="0">Без остановки</option><option value="5">5 минут</option><option value="15">15 минут</option><option value="30">30 минут</option><option value="60">1 час</option></select></label><button id="mapTripSetDwell">Задать время</button></div>
+<div class="mapTools mapStageTools"><label>Фильтр категорий <select id="mapTripCategoryFilter"><option value="all">Все остановки</option><option value="Парк">Парки</option><option value="Культура">Культура</option><option value="Еда">Еда</option><option value="Транспорт">Транспорт</option><option value="Покупки">Покупки</option><option value="Отдых">Отдых</option><option value="Другое">Другое</option></select></label><button id="mapTripSortCategory">Сгруппировать по категориям</button><button id="mapTripCopyList">Копировать список остановок</button></div>
+<div id="mapTripExtraSummary"></div>
+<div id="mapTripStatus"></div><div id="mapTripProgress"></div><div id="mapTripLegs"></div>
+<div id="mapTripSummary"></div><div id="mapTripStops"></div><div id="mapTripDone"></div>
+<div id="mapPinNotes"></div><div id="mapHistory"></div></div><canvas id="worldMapCanvas" width="720" height="720"></canvas><div id="worldMapAddress">Выбери район или ориентир на карте.</div></div><div id="toast"></div>
+  <div id="menu" class="panel mainMenu">
+    <div class="menuSeal">М</div>
+    <div class="menuKicker">ОТКРЫТЫЙ МИР • МОСКВА</div>
+    <h1>MOSCOW LIFE</h1>
+    <p>Твоя история начинается здесь</p>
+    <div class="menuActions">
+      <button id="start" class="primaryMenuButton">НАЧАТЬ ИГРУ</button>
+      <button id="continue">ЗАГРУЗИТЬ ИГРУ</button>
+      <button id="settings">НАСТРОЙКИ</button>
+      <button id="about">ОБ ИГРЕ</button>
+    </div>
+    <small>Ранняя браузерная сборка · Сохранения хранятся на этом устройстве</small>
+  </div>
+  <div id="creator" class="panel hidden">
+    <h2>Создание персонажа</h2><p>Настрой внешность Кирилла</p>
+    <label>Имя <input id="charName" value="Кирилл" maxlength="18"></label>
+    <label>Причёска <select id="charHair"><option value="dark">Тёмные волосы</option><option value="brown">Каштановые</option><option value="blond">Светлые</option></select></label>
+    <label>Цвет одежды <select id="charClothes"><option value="blue">Синяя</option><option value="black">Чёрная</option><option value="red">Красная</option><option value="green">Зелёная</option></select></label>
+    <button id="createCharacter">СОХРАНИТЬ И НАЧАТЬ</button><button id="backToMenu" class="secondaryMenuButton">НАЗАД В ГЛАВНОЕ МЕНЮ</button>
+  </div>
+  <div id="phone" class="panel hidden"><button class="close" id="closePhone">×</button><h2>Телефон Кирилла</h2><div class="phonegrid"><button data-app="profile">Профиль</button><button data-app="work">Работа</button><button data-app="shop">Магазин</button><button data-app="needs">Самочувствие</button><button data-app="wardrobe">Гардероб</button><button data-app="housing">Жильё</button><button data-app="save">Сохранить</button></div><div id="phoneContent">Выбери приложение.</div></div>
+</div>
+<script type="module" src="game.js"></script>
+<script type="module" src="stages351-500.js"></script>
+<script type="module" src="stages501-650.js"></script>
+</body></html>
